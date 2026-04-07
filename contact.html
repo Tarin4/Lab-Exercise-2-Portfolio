@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="description" content="Contact form for Tarin's portfolio">
+    <title>Contact Me</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        <div class="header-text">
+            <h1>Contact Tarin</h1>
+            <p>Please use the form below to reach out regarding collaborations or PhD opportunities.</p>
+        </div>
+        <div class="header-image">
+            <img src="https://thumbs.dreamstime.com/b/pink-haired-cute-girl-cartoon-character-pink-haired-cute-girl-cartoon-character-illustration-223599019.jpg" 
+                 alt="Contact Icon" 
+                 width="120" 
+                 height="120">
+        </div>
+    </header>
+
+    <nav>
+        <div class="logo"><strong>Portfolio</strong></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="academic.html">Academic Record</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html" class="active">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="contact-form" class="card">
+            <h2>Send a Message</h2>
+            <form action="#" method="post">
+                
+                <fieldset> 
+                    <legend><strong>Personal Information</strong></legend>
+
+                    <p>
+                        <label for="fullname">Full Name:</label><br>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required maxlength="60">
+                    </p>
+
+                    <p>
+                        <label for="useremail">Email Address:</label><br>
+                        <input type="email" id="useremail" name="useremail" placeholder="example@mail.com" required>
+                    </p>
+
+                    <p>
+                        <label for="phone">Telephone:</label><br>
+                        <input type="tel" id="phone" name="phone" placeholder="012-3456789">
+                    </p>
+                </fieldset>
+
+                <fieldset> 
+                    <legend><strong>Inquiry Details</strong></legend>
+
+                    <p>
+                        <label for="age">Your Age:</label><br>
+                        <input type="number" id="age" name="age" min="18" max="99">
+                    </p>
+
+                    <p>
+                        <label for="meeting-date">Preferred Meeting Date:</label><br>
+                        <input type="date" id="meeting-date" name="meeting-date">
+                    </p>
+
+                    <p>
+                        <label for="priority">Urgency Level (1-10):</label><br>
+                        <input type="range" id="priority" name="priority" min="1" max="10">
+                    </p>
+
+                    <p>
+                        <label for="subject">Subject:</label><br>
+                        <select id="subject" name="subject">
+                            <optgroup label="Academic">
+                                <option value="research">Research Collaboration</option>
+                                <option value="phd">PhD Inquiry</option>
+                            </optgroup>
+                            <optgroup label="Professional">
+                                <option value="job">Job Offer</option>
+                                <option value="other">General Message</option>
+                            </optgroup>
+                        </select>
+                    </p>
+
+                    <p>
+                        <span>Preferred Contact Method:</span><br>
+                        <input type="radio" id="contact-email" name="preferred-contact" value="email">
+                        <label for="contact-email">Email</label>
+                        <input type="radio" id="contact-phone" name="preferred-contact" value="phone">
+                        <label for="contact-phone">Phone</label>
+                        <input type="radio" id="contact-sms" name="preferred-contact" value="sms">
+                        <label for="contact-sms">SMS</label>
+                    </p>
+
+                    <p>
+                        <span>Interests:</span><br>
+                        <input type="checkbox" id="software" name="interest" value="software">
+                        <label for="software">Software Dev</label>
+                        <input type="checkbox" id="web" name="interest" value="web">
+                        <label for="web">Web Design</label>
+                        <input type="checkbox" id="architecture" name="interest" value="architecture">
+                        <label for="architecture">Architecture</label>
+                    </p>
+
+                    <p>
+                        <label for="message">Message:</label><br>
+                        <textarea id="message" name="message" rows="5" placeholder="Type your message here..."></textarea> 
+                    </p>
+                </fieldset>
+
+                <p>
+                    <button type="submit">Send Message</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <address>
+            Tarin <br>
+            Johor Bahru, Malaysia
+        </address>
+        <p><small>&copy; 2026 Tarin's Portfolio. Lab Exercise 2 Completed.</small></p>
+    </footer>
+
+</body>
+</html>

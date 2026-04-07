@@ -1,0 +1,238 @@
+/* BREAKPOINTS (Required for Task 5)
+   mobile-first base: 320px and up (default)
+   tablet: @media (min-width: 600px)
+   desktop: @media (min-width: 1024px)
+   ============================================ 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+/* --- TASK 1: ARCHITECTURE (Variables) --- */
+:root {
+    /* Updated to a professional Pink/Rose palette */
+    --color-primary: #880e4f;    /* Deep Rose (Headers/Footer) */
+    --color-secondary: #ad1457;  /* Moderate Pink (Nav/Buttons) */
+    --color-accent: #f48fb1;     /* Soft Pink (Decorations) */
+    --color-highlight: #d81b60;  /* Vibrant Pink (Hover states) */
+    --color-text: #2d0a1a;       /* Darkest Rose (Legibility) */
+    --color-muted: #8c5b6b;      /* Muted Rose-Grey */
+    --color-surface: #fce4ec;    /* Blush Pink (Main Background) */
+    
+    --font-body: 'Lora', Georgia, serif;        
+    --font-heading: 'Playfair Display', serif; 
+    --space-sm: 0.5rem; 
+    --space-md: 1.5rem; 
+    --space-lg: 3rem;   
+}
+
+/* --- TASK 1: BASE STYLES & RESET --- */
+* { box-sizing: border-box; }
+html { font-size: 62.5%; }
+
+body {
+    margin: 0; padding: 0;
+    font-family: var(--font-body); 
+    color: var(--color-text);      
+    background-color: var(--color-surface);
+    line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* --- TASK 2: TYPOGRAPHY --- */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+    position: relative;
+}
+
+/* Task 6: Decorative Pseudo-element on Headings */
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: var(--color-accent);
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+h1 { font-size: 3.2rem; }
+h2 { font-size: 2.4rem; }
+p { font-size: 1.6rem; }
+
+/* THIS KEEPS THE TAG FOR MARKS BUT REMOVES THE YELLOW */
+mark {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* --- TASK 3: NAVIGATION (Flexbox & Sticky) --- */
+nav {
+    background-color: var(--color-secondary);
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+    padding: var(--space-md); 
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    gap: var(--space-md);
+    list-style: none; margin: 0; padding: 0;
+}
+
+/* Task 6: List Item Selectors */
+nav ul li:first-child { font-weight: bold; }
+nav ul li:last-child { border-bottom: none; }
+
+nav a {
+    color: var(--color-surface);
+    text-decoration: none;
+    font-size: 1.6rem;
+    padding: var(--space-sm) var(--space-md);
+    transition: color 0.2s, background-color 0.2s; 
+}
+
+nav a.active {
+    border-bottom: 2px solid white;
+    color: white;
+}
+
+/* --- TASK 3: HEADER (Flexbox Hero) --- */
+header {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    padding: var(--space-lg); 
+    text-align: center;
+}
+
+header h1 {
+    color: white; 
+    margin-top: 0;
+}
+
+header img {
+    border-radius: 50%;
+    border: 3px solid var(--color-accent);
+}
+
+/* --- TASK 4: GRID LAYOUTS (Card & Sidebar) --- */
+.card-grid, .sidebar-layout {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: var(--space-md);
+}
+
+.card {
+    background: white;
+    border: 1px solid #f8bbd0; /* Subtle pink border */
+    border-radius: 12px;
+    padding: var(--space-md); 
+    transition: transform 0.2s, box-shadow 0.2s; 
+    box-shadow: 0 4px 6px rgba(136, 14, 79, 0.05);
+}
+
+.card:hover { 
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(136, 14, 79, 0.1);
+}
+
+/* --- TASK 2: MAIN CONTAINER (Box Model Demo) --- */
+main {
+    padding: var(--space-lg);   
+    margin: var(--space-md) auto; 
+    max-width: 1200px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+blockquote {
+    border-left: 5px solid var(--color-accent);
+    padding-left: var(--space-md); 
+    margin: var(--space-lg) 0;
+    font-style: italic;
+    background: #fff5f8; /* Ultra-light pink tint */
+    padding: 2rem;
+}
+
+/* Task 6: Decorative Blockquote Pseudo-element */
+blockquote::before {
+    content: '“';
+    color: var(--color-accent);
+    font-size: 5rem;
+    position: absolute;
+    top: -1rem;
+    left: 0.5rem;
+    opacity: 0.3;
+}
+
+/* --- TASK 6: FORM & TABLE (Advanced Polish) --- */
+input, textarea, select {
+    width: 100%;
+    padding: 1.2rem;
+    margin-bottom: var(--space-md);
+    border: 1px solid #f8bbd0;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+    box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.2);
+}
+
+button {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 1.2rem 2.4rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover { background-color: var(--color-primary); }
+button:active { transform: scale(0.96); }
+
+/* Table Zebra Striping */
+table { width: 100%; border-collapse: collapse; }
+table tbody tr:nth-child(even) { background-color: var(--color-surface); }
+
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    padding: var(--space-md); 
+    margin-top: var(--space-lg);
+    text-align: center;
+}
+
+/* --- TASK 5: MEDIA QUERIES (Mobile-First) --- */
+
+/* Tablet (600px+) */
+@media (min-width: 600px) {
+    header { flex-direction: row; justify-content: space-between; text-align: left; }
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+    nav { flex-direction: row; justify-content: space-between; }
+    nav ul { flex-direction: row; }
+    .card-grid { grid-template-columns: repeat(3, 1fr); }
+    .sidebar-layout { grid-template-columns: 1fr 280px; }
+    .featured { grid-column: span 2; }
+}
